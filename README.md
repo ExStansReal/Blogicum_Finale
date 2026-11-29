@@ -1,67 +1,54 @@
-# Блогикум часть 3
+# Блогикум
 
-## Это часть работы над проектом Блогикум:
+Учебный проект на Django: блог с публикациями, категориями, местоположениями,
+комментариями и пользователями.
 
-- [Блогикум часть 1](https://github.com/Rizhykc/django_sprint1)
-- [Блогикум часть 2](https://github.com/Rizhykc/django_sprint3)
-- Блогикум часть 3 ← _этот репозиторий_
+## Возможности
 
-## Технологии:
+- публикации с изображениями, отложенные публикации (дата в будущем);
+- категории и местоположения (создаются администратором в админке);
+- регистрация, вход, смена и сброс пароля, страница профиля автора;
+- создание, редактирование и удаление публикаций и комментариев (только автор);
+- пагинация (10 публикаций на странице), счётчик комментариев;
+- страницы ошибок 403 (CSRF), 404 и 500;
+- письма сохраняются в файлы (`blogicum/sent_emails/`).
 
-- Python 3.9.13
-- Django 3.2.25
-- SQLite
+## Технологии
 
-## Установка (Windows):
+- Python 3.9–3.10
+- Django 3.2.16, SQLite
+- Pillow, django-bootstrap5, django-debug-toolbar
 
-1. Клонирование репозитория
+## Запуск (Windows, PowerShell)
 
-```
-git clone https://github.com/Rizhykc/django_sprint4.git
-```
+1. Создайте и активируйте виртуальное окружение:
 
-2. Переход в директорию django_sprint4
+   ```
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   ```
 
-```
-cd django_sprint4
-```
+2. Установите зависимости:
 
-3. Создание и активация виртуального окружения
+   ```
+   pip install -r requirements.txt
+   ```
 
-```
-python -m venv venv
-source venv/Scripts/activate
-```
+3. Папка `static/` (стили и картинки) в репозиторий не входит. Положите её в
+   `blogicum/static/` (css, img).
 
-4. Обновите pip
+4. Подготовьте базу и запустите сервер:
 
-```
-python -m pip install --upgrade pip
-```
+   ```
+   cd blogicum
+   python manage.py migrate
+   python manage.py loaddata db.json
+   python manage.py createsuperuser
+   python manage.py runserver
+   ```
 
-5. Установка зависимостей
+5. Сайт: http://127.0.0.1:8000/, админка: http://127.0.0.1:8000/admin/
 
-```
-pip install -r requirements.txt
-```
+## Тесты
 
-6. Перейти в папку проекта blogicum и запустить его:
-
-```
-cd blogicum
-./manage.py migrate
-./manage.py loaddata db.json
-./manage.py runserver
-```
-
-7. Перейти на локальный сервер:
-
-```
-http://127.0.0.1:8000/
-```
-
-8. Перейти в панель администратора:
-
-```
-http://127.0.0.1:8000/admin/
-```
+Из корня репозитория: `pytest`, проверка стиля: `flake8 blogicum`.
