@@ -4,3 +4,11 @@ static/
 static_dev/
 html/
 sent_emails/
+
+# Окружение, база данных и кэш
+venv/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.vscode/
